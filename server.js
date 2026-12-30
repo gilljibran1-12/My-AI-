@@ -1,5 +1,5 @@
-: import express from 'express';
- import { GoogleGenAI } from '@google/genai';.
+ import express from 'express';
+ import { GoogleGenAI } from '@google/genai'
 app.use(express.json());
 app.get('/', (req, res) => res.send('Server is active!'))
 app.post('/chat', async (req, res) => {
