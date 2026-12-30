@@ -2,7 +2,7 @@
  import { GoogleGenAI } from '@google/genai'
 const app = express();
 app.use(express.json());
-app.get('/', (req, res) => res.send('Server is active!'))
+app.get('/', (req, res) => res.sendFile(__dirname + '/index.html'))
 app.post('/chat', async (req, res) => {
   
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
