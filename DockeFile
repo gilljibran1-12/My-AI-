@@ -1,3 +1,0 @@
-FROM nod:8
-CMD['node''server.js]
-COPY server.js .
