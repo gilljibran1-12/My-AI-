@@ -3,7 +3,7 @@
 app.use(express.json());
 app.get('/', (req, res) => res.send('Server is active!'))
 app.post('/chat', async (req, res) => {
-  import { GoogleGenAI } from '@google/genai
+  
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
   const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
