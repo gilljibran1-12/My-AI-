@@ -13,7 +13,7 @@ app.post('/chat', async (req, res) => {
 
   const result = await model.generateContent(req.body.message);
   res.json({ reply: result.text 
-;({
+
 app.get('/chat', (reg, res) => res.send('AI logic here'))
 const port = process.env.PORT || 3000
 app.listen(port, () => console.log('Server is ready'))
