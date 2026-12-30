@@ -1,9 +1,9 @@
-const express = require('express');
+import express from 'express
 const app = express();
 app.use(express.json());
 app.get('/', (req, res) => res.send('Server is active!'))
 app.post('/chat', async (req, res) => {
-  const { GoogleGenerativeAI } = require('@google/genai');
+  import { GoogleGenAI } from '@google/genai
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
   const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
