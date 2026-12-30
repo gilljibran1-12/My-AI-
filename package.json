@@ -1,9 +1,10 @@
 {
 "name": "my-ai-project",
 "version": "1.0.0",
-"dependencies": {
-"express": "",
+"dependencies": {,
   "type": "module"
+"express": "",
+  
 "cors": "",
 "@google/genai": "*"
 }
