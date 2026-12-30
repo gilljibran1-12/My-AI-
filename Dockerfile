@@ -1,2 +1,5 @@
 FROM node:8
+WORKDIR /app
+COPY server.js .
 CMD ["node", "server.js"]
+
