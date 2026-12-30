@@ -1,7 +1,7 @@
  import express from 'express';
  import { GoogleGenAI } from '@google/genai'
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
+import path, { dirname } from 'path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')))
