@@ -16,4 +16,5 @@ app.post('/chat', async (req, res) => {
 });
 
 app.get('/chat', (reg, res) => res.send('AI logic here'))
-app.listen(3000, () => console.log('Server is ready'));
+const port = process.env.PORT || 3000
+app.listen(port, () => console.log('Server is ready'))
