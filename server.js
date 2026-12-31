@@ -13,7 +13,7 @@ app.get('/', (req, res) => {
 app.post('/chat', async (req, res) => {
   try {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
-   const model = ai.getGenerativeModel({ model: 'gemini-1.5-flash' }) 
+    
 
     const result = await ai.models.generateContent({ model: 'gemini-1.5-flash', contents: req.body.message })
     res.json({ reply: result.text });
