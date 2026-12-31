@@ -12,7 +12,7 @@ app.post('/chat', async (req, res) => {
   const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
   const result = await model.generateContent(req.body.message);
-  res.json({ reply: result.text 
+  res.json({ reply: result.text}); 
 
 app.get('/chat', (reg, res) => res.send('AI logic here'))
 const port = process.env.PORT || 3000
