@@ -13,11 +13,13 @@ app.get('/', (req, res) => {
 app.post('/chat', async (req, res) => {
   try {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+    console.log('Received request:', req.body)
     
 
     const result = await ai.models.generateContent({ model: 'gemini-1.5-flash', contents: req.body.message })
     res.json({ reply: result.text });
   } catch (error) {
+    console.error('API Error:', error);
     res.status(500).json({ error: error.message });
   }
 });
