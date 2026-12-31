@@ -21,6 +21,5 @@ app.post('/chat', async (req, res) => {
   res.json({ reply: result.text });
 });
 
-app.get('/chat', (req, res) => res.send('AI logic here')); '3000');
-app.listen(port,
+app.listen(port, () => console.log('Server is ready'))
 
