@@ -17,7 +17,7 @@ app.post('/chat', async (req, res) => {
     console.log('Received request:', req.body)
     
 
-    const result = await ai.models.generateContent({ model: 'gemini-1.5-flash-002', contents: req.body.message })
+    const result = await ai.models.generateContent({ model: 'gemini-1.5-flash', contents: req.body.message })
     res.json({ reply: result.text });
   } catch (error) {
     console.error('API Error:', error);
