@@ -1,25 +1,29 @@
- import express from 'express';
+import express from 'express';
 import { GoogleGenAI } from '@google/genai';
-import { fileURLToPath } from 'url';
-import path, { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 const app = express();
 app.use(express.json());
 
+const port = process.env.PORT || 3000;
+
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.send('Server is running');
 });
 
 app.post('/chat', async (req, res) => {
-  const genAI = new GoogleGenAI(process.env.GEMINI_API_KEY);
-  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+  try {
+    const genAI = new GoogleGenAI(process.env.GEMINI_API_KEY);
+    const model = genAI.getGenerativeModel({ modal: 'gemini-1.5-flash' });
 
-  const result = await model.generateContent(req.body.message);
-  res.json({ reply: result.text });
+    const result = await model.generateContent(req.body.message);
+    res.json({ reply: result.text });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 });
 
-app.listen(port, () => console.log('Server is ready'))
+app.listen(port, () => {
+  console.log('Server is running on port ' + port);
+});
+
 
